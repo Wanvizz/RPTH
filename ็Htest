@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:ital,wght@0,300;0,400;0,500;1,400&family=Roboto&display=swap');
+
+/* ===== กรอบหลัก: ทุก class ขึ้นต้นด้วย mv- ไม่กระทบส่วนอื่นของเว็บ ===== */
+.mv {
+  --mv-color: #605a26;   /* สีหลัก */
+  --mv-bg: #ffffff;      /* สีพื้นและสีขอบไล่จาง */
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  overflow: hidden;
+  contain: layout paint;
+  container-type: inline-size;
+  width: 420px;   /* ความกว้างกล่อง */
+  max-width: 100%;
+  aspect-ratio: 736 / 1308;
+  margin: 16px auto;
+  border: 2px solid var(--mv-color);   /* เส้นกรอบ */
+  border-radius: 18px;                /* ความมนของมุม */
+  box-shadow: 0 6px 20px rgba(0,0,0,.18);
+  box-sizing: border-box;
+  background: var(--mv-bg);
+  color: var(--mv-color);
+  font-family: Montserrat, sans-serif;
+  text-align: left;
+  line-height: 1.25;
+}
+.mv * { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ===== ส่วนหัว ===== */
+.mv .mv-date,
+.mv .mv-credit { position: absolute; top: 9.4%; white-space: nowrap; font-size: 2.4cqw; }
+.mv .mv-date   { left: 5.3%; font-family: Roboto, sans-serif; }
+.mv .mv-credit { right: 6.5%; font-weight: 300; }
+.mv .mv-credit i { font-weight: 400; }
+
+.mv .mv-title {
+  position: absolute; top: 18.6%; left: 0; width: 96%;
+  text-align: center;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 11.4cqw; line-height: 1;
+}
+.mv .mv-desc {
+  position: absolute; top: 33.1%; left: 0; width: 96.5%;
+  text-align: center; font-size: 2.6cqw; font-weight: 500;
+}
+
+/* ===== รูปภาพ (รูปเดียว ไม่เลื่อน) ===== */
+.mv .mv-photo { position: absolute; top: 39%; left: 0; width: 100%; height: 48%; }
+.mv .mv-photo img {
+  display: block; width: 100%; height: 100%;
+  max-width: none; max-height: none;
+  border: 0; border-radius: 0; box-shadow: none;
+  object-fit: cover;
+}
+/* ไล่สีจางบน-ล่างของรูป */
+.mv .mv-photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom,
+    var(--mv-bg) 0%, transparent 28%,
+    transparent 78%, var(--mv-bg) 100%);
+}
+
+/* ===== ป้ายชี้ในรูป ===== */
+.mv .mv-tag {
+  position: absolute; z-index: 1;
+  left: var(--x, 24%); top: var(--y, 63%);
+  transform: translateY(-50%);
+  display: flex; align-items: center; gap: 1cqw;
+  color: #fff; font-size: 2.6cqw; line-height: 1.2;
+  text-shadow: 0 0 4px rgba(0,0,0,.5);
+}
+.mv .mv-line {
+  position: relative; display: block;
+  width: var(--len, 14cqw); height: 2px; background: #fff;
+}
+.mv .mv-line::before,
+.mv .mv-line::after {
+  content: ""; position: absolute; top: 50%;
+  width: 1.1cqw; height: 1.1cqw; border-radius: 50%;
+  background: #fff; transform: translateY(-50%);
+}
+.mv .mv-line::before { left: 0; }
+.mv .mv-line::after  { right: 0; }
+
+/* ===== แถบล่าง ===== */
+.mv .mv-footer {
+  position: absolute; left: 6.4%; right: 6.8%; top: 88.6%; height: 3.2%;
+  display: flex; align-items: center; gap: 4cqw;
+  font-family: Roboto, sans-serif; font-size: 2.6cqw;
+}
+.mv .mv-footer .mv-brand { margin-right: auto; }
+.mv .mv-footer a {
+  color: var(--mv-color); text-decoration: none;
+  padding: 1.1cqw 1.6cqw; border-radius: 99px;
+}
+.mv .mv-footer a.mv-active { background: var(--mv-color); color: #fff; }
